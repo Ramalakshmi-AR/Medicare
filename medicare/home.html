@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Medic Care Hero Carousel</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+     body {
+    font-family:Verdana,Arial, Helvetica, sans-serif;
+    margin: 0;
+    background: #fff;
+    color: #232323;
+}
+
+.navbar {
+    background: #fafafb;
+    border-bottom: 1px solid #f0f0f0;
+    /* position: sticky; */
+    top: 0;
+    z-index: 100;
+}
+
+.nav-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    height: 85px;
+}
+
+.nav-menu {
+    list-style: none;
+    display: flex;
+    gap: 50px;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-menu li a {
+    color: #444;
+    text-decoration: none;
+    font-size: 19px;
+    padding: 2px 6px;
+    transition: color .17s;
+}
+
+.nav-menu li a.active,
+.nav-menu li a:hover {
+    color: #2675e6;
+}
+
+.brand {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    top: 8px;
+    text-align: center;
+}
+
+.brand-main {
+    color: #2177f4;
+    font-size: 2rem;
+    margin-left: 25px;
+    margin-right: 25px;
+    font-weight: bold;
+    display: block;
+}
+
+.brand-sub {
+    font-size: 13px;
+    color: #7a7a7a;
+    margin-left: 90px;
+    margin-top: -6px;
+    display: block;
+}
+    .hero-carousel {
+      position: relative;
+      width: 100vw;
+      height: 500px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f9f9f9;
+    }
+    .carousel-image {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100vw; height: 100%;
+      object-fit: cover;
+      transition: opacity 0.5s ease;
+      opacity: 0;
+      z-index: 1;
+    }
+    .carousel-image.active {
+      opacity: 1;
+      z-index: 2;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 3;
+      background: rgba(255,255,255,0.90);
+      padding: 40px 50px;
+      border-radius: 8px;
+      display: inline-block;
+      min-width: 380px;
+      max-width: 450px;
+     right: 10px;
+      box-shadow: 0 2px 24px #0002;
+    }
+    .hero-title {
+      font-size: 2.7em;
+      font-weight: 700;
+      margin: 0 0 18px 0;
+    }
+    .hero-title .blue-text {
+      color: #1976d2;
+      transition: color 0.2s;
+    }
+    .hero-desc {
+      color: #444;
+      margin-bottom: 0;
+      font-size: 1.1em;
+    }
+    @media (max-width: 900px) {
+      .hero-carousel {
+        height: 360px;
+      }
+      .hero-content {
+        padding: 24px 12px;
+        min-width: 220px;
+        margin-left: 0;
+      }
+      .hero-title {
+        font-size: 1.4em;
+      }
+    }
+    .learn{
+      width: 150px;
+      border:1px solid blue;
+      font-size: 20px;
+    }
+
+    .contact-section {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  padding: 2rem;
+  background-color: #fff;
+}
+
+.contact-section h2 {
+ font-size: 38px;
+  margin-bottom: 1rem;
+}
+
+.opening-hours ul {
+    font-size: 18px;
+  padding-left: 1rem;
+}
+
+.clinic-info a {
+  color: #666767;
+   font-size: 18px;
+  text-decoration: underline;
+}
+
+.socials a {
+  font-size: 1.5rem;
+  margin-right: 1rem;
+  color: #747575;
+  transition: color 0.3s ease;
+}
+
+.socials a:hover {
+ 
+   color: #007b8f;
+}
+
+p{
+     font-size: 18px;
+     color:#666767;
+}
+@media (max-width: 400px) {
+   .nav-menu{
+    flex-direction: column;
+   }
+
+.nav-container{
+  height:80vh;
+}
+}
+
+  </style>
+</head>
+<body>
+
+   <nav class="navbar">
+        <div class="nav-container">
+            <ul class="nav-menu">
+                <li><a href="home.html">Home</a></li>
+                <li><a href="above.html">About</a></li>
+                <li><a href="timeline.html" class="active">Timeline</a></li>
+               
+               <li> <a href="home.html"><span class="brand-main">Medic Care</span>
+                <span class="brand-sub">Health Specialist</span></a></li>
+           
+                <li><a href="testimonial.html">Testimonials</a></li>
+                <li><a href="booking.html">Booking</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            
+        </div>
+    </nav>
+  <div class="hero-carousel" id="heroCarousel">
+    <img src="doct1.jpeg" class="carousel-image active" alt="Doctor">
+    <img src="doct2.jpeg" class="carousel-image" alt="Healthcare">
+    <img src="doct3.jpeg" class="carousel-image" alt="Hospital">
+
+    <div class="hero-content" id="heroTextBlock">
+      <div class="hero-title">Better <span class="blue-text">lives</span></div>
+      <p class="hero-desc">Medic Care is a Bootstrap 5 Template for medical and health websites.</p><br><br>
+      <button class="learn"> Learn More</button>&nbsp;&nbsp;<i class="fa fa-phone" style="font-size:24px"></i>&nbsp;&nbsp; 010-020-0340
+    </div>
+  </div>
+
+  <main class="contact-section">
+    <div class="opening-hours">
+      <h2>Opening Hours</h2>
+      
+        <p>Sunday: Closed</p><hr>
+        <p>Monday - Friday: 8:00 AM - 3:30 PM</p><hr>
+        <p>Saturday: 10:30 AM - 5:30 PM</p>
+      
+    </div>
+
+    <div class="clinic-info">
+      <h2>Our Clinic</h2>
+      <p>Email: <a href="mailto:hello@company.co">hello@company.co</a></p>
+      <p>Address: 123<br> Digital Art <br>Street, San Diego,<br> CA 92123</p>
+    </div>
+
+    <div class="socials">
+      <h2>Socials</h2>
+      <a href="#"><i class="fab fa-twitter"></i></a>
+      <a href="#"><i class="fab fa-facebook-f"></i></a>
+      <a href="#"><i class="fab fa-instagram"></i></a><br><br>
+      <p>&copy; Medic Care 2021 | Design: TemplateMo</p>
+    </div>
+     
+  </main>
+
+
+  <script>
+    const images = document.querySelectorAll('.carousel-image');
+    const heroTitle = document.querySelector('.hero-title');
+    const heroDesc = document.querySelector('.hero-desc');
+
+   
+    const slides = [
+      {
+        title: 'Better <span class="blue-text">lives</span>',
+        desc: 'Medic Care is a Bootstrap 5 Template for medical and health websites.'
+      },
+      {
+        title: 'Expert <span class="blue-text">care</span>',
+        desc: 'Get quality service from certified professionals.'
+      },
+      {
+        title: 'Healthy <span class="blue-text">future</span>',
+        desc: 'Building trust and better health for tomorrow.'
+      }
+    ];
+
+    let currentIndex = 0;
+    function showSlide(idx) {
+     
+      images.forEach(img => img.classList.remove('active'));
+      images[idx].classList.add('active');
+     
+      heroTitle.innerHTML = slides[idx].title;
+      heroDesc.textContent = slides[idx].desc;
+    }
+
+    setInterval(() => {
+      currentIndex = (currentIndex + 1) % slides.length;
+      showSlide(currentIndex);
+    }, 3300); 
+
+   
+    showSlide(currentIndex);
+  </script>
+</body>
+</html>

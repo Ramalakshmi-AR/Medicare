@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Testimonial Carousel</title>
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+     body {
+    font-family:Verdana,Arial, Helvetica, sans-serif;
+    margin: 0;
+    background: #fff;
+    color: #232323;
+}
+
+.navbar {
+    background: #fafafb;
+    border-bottom: 1px solid #f0f0f0;
+    /* position: sticky; */
+    top: 0;
+    z-index: 100;
+}
+
+.nav-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    height: 85px;
+}
+
+.nav-menu {
+    list-style: none;
+    display: flex;
+    gap: 50px;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-menu li a {
+    color: #444;
+    text-decoration: none;
+    font-size: 19px;
+    padding: 2px 6px;
+    transition: color .17s;
+}
+
+.nav-menu li a.active,
+.nav-menu li a:hover {
+    color: #2675e6;
+}
+
+.brand {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    top: 8px;
+    text-align: center;
+}
+
+.brand-main {
+    color: #2177f4;
+    font-size: 2rem;
+    margin-left: 25px;
+    margin-right: 25px;
+    font-weight: bold;
+    display: block;
+}
+
+.brand-sub {
+    font-size: 13px;
+    color: #7a7a7a;
+    margin-left: 90px;
+    margin-top: -6px;
+    display: block;
+}
+.testimonials {
+  text-align: center;
+  padding: 80px 10%;
+  background: #fff;
+  overflow: hidden;
+}
+
+.testimonials h2 {
+  font-size: 2.3rem;
+  font-weight: 700;
+  margin-bottom: 60px;
+}
+
+.carousel-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.carousel {
+  display: flex;
+  gap: 40px;
+  transition: transform 1s ease-in-out;
+}
+
+.testimonial {
+  background: #eee;
+  color: #333;
+  border-radius: 15px;
+  padding: 30px;
+  width: 350px;
+  min-height: 300px;
+  flex-shrink: 0;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  opacity: 0.4;
+  transform: scale(0.9);
+  transition: all 0.7s ease-in-out;
+}
+
+.testimonial.active {
+  background: #111;
+  color: #fff;
+  opacity: 1;
+  transform: scale(1);
+  z-index: 2;
+}
+
+.testimonial h3 {
+  color: #2f74ff;
+  margin: 10px 0;
+}
+
+.testimonial p {
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+
+.user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.user img {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+}
+
+.user h4 {
+  font-size: 1rem;
+}
+
+.user span {
+  font-size: 0.9rem;
+  color: #aaa;
+}
+
+.arrow {
+  background: none;
+  border: none;
+  color: #444;
+  font-size: 2.5rem;
+  cursor: pointer;
+  transition: color 0.3s;
+  position: absolute;
+  top: 45%;
+  transform: translateY(-50%);
+  z-index: 5;
+}
+
+.arrow:hover {
+  color: #2f74ff;
+}
+
+.arrow.left {
+  left: -5%;
+}
+
+.arrow.right {
+  right: -5%;
+}
+
+@media (max-width: 768px) {
+  .carousel {
+    gap: 20px;
+  }
+  .testimonial {
+    width: 280px;
+  }
+}
+
+
+@media (max-width: 400px) {
+   .nav-menu{
+    flex-direction: column;
+   }
+
+.nav-container{
+  height:80vh;
+}
+}
+.contact-section {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  padding: 2rem;
+  background-color: #fff;
+}
+
+.contact-section h2 {
+ font-size: 38px;
+  margin-bottom: 1rem;
+}
+
+.opening-hours ul {
+    font-size: 18px;
+  padding-left: 1rem;
+}
+
+.clinic-info a {
+  color: #666767;
+   font-size: 18px;
+  text-decoration: underline;
+}
+
+.socials a {
+  font-size: 1.5rem;
+  margin-right: 1rem;
+  color: #747575;
+  transition: color 0.3s ease;
+}
+
+.socials a:hover {
+ 
+   color: #007b8f;
+}
+
+p{
+     font-size: 18px;
+     color:#666767;
+}
+
+
+    </style>
+</head>
+<body>
+
+   <nav class="navbar">
+        <div class="nav-container">
+            <ul class="nav-menu">
+                <li><a href="home.html">Home</a></li>
+                <li><a href="above.html">About</a></li>
+                <li><a href="timeline.html" class="active">Timeline</a></li>
+               
+                <li><a href="home.html"> <span class="brand-main">Medic Care</span>
+                <span class="brand-sub">Health Specialist</span></a></li>
+
+                <li><a href="testimonial.html">Testimonials</a></li>
+                <li><a href="booking.html">Booking</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            
+        </div>
+    </nav>
+
+<section class="testimonials">
+  <h2>Our Patients</h2>
+
+  <div class="carousel-container">
+    <button class="arrow left">&#10094;</button>
+
+    <div class="carousel">
+      <div class="testimonial">
+        <div class="stars">⭐⭐⭐☆☆</div>
+        <h3>Best Advices</h3>
+        <p>
+          Integer posuere erat a ante venenatis dapibus posuere velit aliquet. 
+          Maecenas faucibus mollis interdum. Donec ullamcorper nulla non metus auctor fringilla.
+        </p>
+        <div class="user">
+          <img src="https://i.pravatar.cc/80?img=5" alt="User">
+          <div>
+            <h4>Rosey</h4>
+            <span>Almost Recovered</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial">
+        <div class="stars">⭐⭐⭐⭐☆</div>
+        <h3>Best Health Care</h3>
+        <p>
+          Phasellus ligula ante mattis ac nibh. Orci magna dis parturient mus. 
+          Praesent commodo cursus magna vel scelerisque nisl consectetur.
+        </p>
+        <div class="user">
+          <img src="https://i.pravatar.cc/80?img=8" alt="User">
+          <div>
+            <h4>Marie</h4>
+            <span>Patient</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial">
+        <div class="stars">⭐⭐⭐⭐⭐</div>
+        <h3>Professional Doctor</h3>
+        <p>
+          Curabitur blandit tempus porttitor. Vestibulum id ligula porta felis euismod semper. 
+          Aenean eu leo quam. Pellentesque ornare sem lacinia quam venenatis vestibulum.
+        </p>
+        <div class="user">
+          <img src="https://i.pravatar.cc/80?img=12" alt="User">
+          <div>
+            <h4>John</h4>
+            <span>Recovered Patient</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial">
+        <div class="stars">⭐⭐⭐⭐⭐</div>
+        <h3>Great Service</h3>
+        <p>
+          Etiam porta sem malesuada magna mollis euismod. Donec id elit non mi porta gravida at eget metus.
+        </p>
+        <div class="user">
+          <img src="https://i.pravatar.cc/80?img=15" alt="User">
+          <div>
+            <h4>Anna</h4>
+            <span>Patient</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button class="arrow right">&#10095;</button>
+  </div>
+</section>
+
+<main class="contact-section">
+    <div class="opening-hours">
+      <h2>Opening Hours</h2>
+      
+        <p>Sunday: Closed</p><hr>
+        <p>Monday - Friday: 8:00 AM - 3:30 PM</p><hr>
+        <p>Saturday: 10:30 AM - 5:30 PM</p>
+      
+    </div>
+
+    <div class="clinic-info">
+      <h2>Our Clinic</h2>
+      <p>Email: <a href="mailto:hello@company.co">hello@company.co</a></p>
+      <p>Address: 123<br> Digital Art <br>Street, San Diego,<br> CA 92123</p>
+    </div>
+
+    <div class="socials">
+      <h2>Socials</h2>
+      <a href="#"><i class="fab fa-twitter"></i></a>
+      <a href="#"><i class="fab fa-facebook-f"></i></a>
+      <a href="#"><i class="fab fa-instagram"></i></a><br><br>
+      <p>&copy; Medic Care 2021 | Design: TemplateMo</p>
+    </div>
+     
+  </main>
+
+
+<script>
+    const testimonials = document.querySelectorAll(".testimonial");
+const carousel = document.querySelector(".carousel");
+const next = document.querySelector(".right");
+const prev = document.querySelector(".left");
+let index = 0;
+
+function showTestimonial(i) {
+  testimonials.forEach((t, idx) => {
+    t.classList.remove("active");
+  });
+  testimonials[i].classList.add("active");
+
+ 
+  const offset = (350 + 40) * i; 
+  carousel.style.transform = `translateX(calc(50% - ${offset + 175}px))`;
+}
+
+
+next.addEventListener("click", () => {
+  index = (index + 1) % testimonials.length;
+  showTestimonial(index);
+});
+
+prev.addEventListener("click", () => {
+  index = (index - 1 + testimonials.length) % testimonials.length;
+  showTestimonial(index);
+});
+
+
+setInterval(() => {
+  index = (index + 1) % testimonials.length;
+  showTestimonial(index);
+}, 4000);
+
+
+showTestimonial(index);
+
+</script>
+</body>
+</html>

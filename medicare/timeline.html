@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Medic Care Timeline</title>
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <style>
+        body {
+    font-family:Verdana,Arial, Helvetica, sans-serif;
+    margin: 0;
+    background: #fff;
+    color: #232323;
+}
+
+.navbar {
+    background: #fafafb;
+    border-bottom: 1px solid #f0f0f0;
+    /* position: sticky; */
+    top: 0;
+    z-index: 100;
+}
+
+.nav-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    height: 85px;
+}
+
+.nav-menu {
+    list-style: none;
+    display: flex;
+    gap: 50px;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-menu li a {
+    color: #444;
+    text-decoration: none;
+    font-size: 19px;
+    padding: 2px 6px;
+    transition: color .17s;
+}
+
+.nav-menu li a.active,
+.nav-menu li a:hover {
+    color: #2675e6;
+}
+
+.brand {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    top: 8px;
+    text-align: center;
+}
+
+.brand-main {
+    color: #2177f4;
+    font-size: 2rem;
+    margin-left: 25px;
+    margin-right: 25px;
+    font-weight: bold;
+    display: block;
+}
+
+.brand-sub {
+    font-size: 13px;
+    color: #7a7a7a;
+    margin-left: 90px;
+    margin-top: -6px;
+    display: block;
+}
+
+.timeline-wrap {
+    max-width: 900px;
+    margin: 0 auto;
+    padding-top: 32px;
+    position: relative;
+}
+
+.timeline-wrap h2 {
+    text-align: center;
+    margin-bottom: 36px;
+    font-size: 2.3rem;
+}
+
+.timeline-line {
+    border-left: 4px solid #e8eaf0;
+    height: 1580px;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    top: 120px;
+    z-index: 1;
+}
+
+.timeline-item {
+    display: flex;
+    align-items: center;
+    position: relative;
+    margin-bottom: 64px;
+}
+
+.timeline-item.left {
+    flex-direction: row;
+    justify-content: flex-start;
+}
+
+.timeline-item.right {
+    flex-direction: row;
+    justify-content: flex-end;
+}
+
+.timeline-content {
+    flex: 0 0 36%;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.timeline-item.right .timeline-content {
+    justify-content: flex-start;
+}
+
+.timeline-card {
+    background: #fff;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.07);
+    border-radius: 12px;
+    min-width: 310px;
+    max-width: 360px;
+    margin: 0 0 0 0;
+    position: relative;
+    z-index: 2;
+}
+
+.timeline-card.right-card {
+    margin-left: 0;
+}
+
+.timeline-card-title {
+    background: #000;
+    color: #fff;
+    font-size: 2rem;
+    font-weight: 700;
+    padding: 15px 0;
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+    text-align: center;
+    margin-bottom: 0;
+}
+
+.timeline-card-desc {
+    color: #aaa;
+    font-size: 1.08rem;
+    text-align: center;
+    padding: 18px 25px 20px 25px;
+}
+
+.timeline-icon-circle {
+    background: #fff;
+    border-radius: 50%;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.11);
+    width: 65px;
+    height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 36px;
+    position: relative;
+    z-index: 2;
+}
+
+.timeline-icon {
+    font-size: 2.1rem;
+    color: #2675e6;
+}
+
+.timeline-date {
+    font-size: 1.18rem;
+    /* top:250px; */
+    color: #333;
+    min-width: 180px;
+    text-align: left;
+    position: relative;
+    z-index: 2;
+}
+
+.timeline-item.right .timeline-date.left {
+    text-align: right;
+}
+.timeline-icon img{
+    width: 40px;
+    color:blue;
+}
+
+@media (max-width: 1020px) {
+    .timeline-wrap {
+        padding: 10px;
+        max-width: 100vw;
+    }
+    .timeline-card {
+        min-width: 180px;
+        max-width: 99vw;
+    }
+    .timeline-line {
+        height: 430px;
+    }
+}
+
+
+@media (max-width: 700px) {
+    .timeline-item,
+    .timeline-item.right {
+        flex-direction: column !important;
+        align-items: flex-start;
+        text-align: left;
+    }
+    .timeline-content,
+    .timeline-item.right .timeline-content {
+        justify-content: flex-start;
+    }
+    .timeline-card,
+    .timeline-card.right-card {
+        margin: 0 0 18px 0;
+    }
+    .timeline-line {
+        left: 32px;
+    }
+}
+
+@media (max-width: 400px) {
+   .nav-menu{
+    flex-direction: column;
+   }
+
+.nav-container{
+  height:80vh;
+}
+}
+
+.contact-section {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  padding: 2rem;
+  background-color: #fff;
+}
+
+.contact-section h2 {
+ font-size: 38px;
+  margin-bottom: 1rem;
+}
+
+.opening-hours ul {
+    font-size: 18px;
+  padding-left: 1rem;
+}
+
+.clinic-info a {
+  color: #666767;
+   font-size: 18px;
+  text-decoration: underline;
+}
+
+.socials a {
+  font-size: 1.5rem;
+  margin-right: 1rem;
+  color: #747575;
+  transition: color 0.3s ease;
+}
+
+.socials a:hover {
+ 
+   color: #007b8f;
+}
+
+p{
+     font-size: 18px;
+     color:#666767;
+}
+
+
+        </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <ul class="nav-menu">
+                <li><a href="home.html">Home</a></li>
+                <li><a href="above.html">About</a></li>
+                <li><a href="timeline.html" class="active">Timeline</a></li>
+               
+               <li><a href="home.html"> <span class="brand-main">Medic Care</span>
+                <span class="brand-sub">Health Specialist</span></a></li>
+           
+                <li><a href="testimonial.html">Testimonials</a></li>
+                <li><a href="booking.html">Booking</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            
+        </div>
+    </nav>
+
+    <div class="timeline-wrap">
+        <h2>Our Timeline</h2>
+        <div class="timeline-line"></div>
+        <div class="timeline-item left">
+            <div class="timeline-content">
+                <div class="timeline-card">
+                    <div class="timeline-card-title">Get the vaccine</div>
+                    <div class="timeline-card-desc">
+                        Donec facilisis urna dui, a dignissim mauris pretium a. Quisque quis libero fermentum, tempus felis eu, consequat nibh.
+                    </div>
+                </div>
+            </div>
+            <div class="timeline-icon-circle">
+                <span class="timeline-icon">&#10003;</span>
+            </div>
+            <div class="timeline-date right">2021-07-31 Saturday</div>
+        </div>
+        <div class="timeline-item right">
+            <div class="timeline-date left">2021-07-15 Thursday</div>
+            <div class="timeline-icon-circle">
+                <span class="timeline-icon">&#128214;</span>
+            </div>
+            <div class="timeline-content">
+                <div class="timeline-card right-card">
+                    <div class="timeline-card-title">Consulting your health</div>
+                    <div class="timeline-card-desc">
+                        You are fully permitted to use this template for your commercial or personal website.
+                    </div>
+                </div>
+            </div>
+        </div>
+    
+
+
+      
+        <div class="timeline-line"></div>
+        <div class="timeline-item left">
+            <div class="timeline-content">
+                <div class="timeline-card">
+                    <div class="timeline-card-title">Certified Nurses</div>
+                    <div class="timeline-card-desc"> 
+                       Phasellus eleifend, urna interdum congue vierra, arcu neque ultrices ligala, id pulvinar nisi nibh et lacus. Vivams gravida, ipsum non euismod tincidum, sapien elit fermentum mi, quis iaculis enim ligula at arcu.
+                    </div>
+                </div>
+            </div>
+            <div class="timeline-icon-circle">
+                <span class="timeline-icon"><img src="certified.png"alt="certified"></span>
+            </div>
+            <div class="timeline-date right">2021-06-28 Monday</div>
+        </div>
+        <div class="timeline-item right">
+            <div class="timeline-date left">2021-05-30 Sunday</div>
+            <div class="timeline-icon-circle">
+                <span class="timeline-icon"><img src="worl.jpeg"alt="world"></span>
+            </div>
+            <div class="timeline-content">
+                <div class="timeline-card right-card">
+                    <div class="timeline-card-title">Covid-19 Hospitals</div>
+                    <div class="timeline-card-desc">
+                        Fusce vestibulum earismod nulla sed ultrices. Praesent rutrum nulla vel sapien euismod, quis tempus; placerat, Integer posuere erat a anto nenenatis dapibus posuere velit atiquet. maccenas faucibus mollis interdum. Doncc  ullam corper nulla non metus auctor fringilla.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+
+        <div class="timeline-line"></div>
+        <div class="timeline-item left">
+            <div class="timeline-content">
+                <div class="timeline-card">
+                    <div class="timeline-card-title">Freelance Nursing</div>
+                    <div class="timeline-card-desc"> 
+                       If you need a working contact from that submits emai 1 to your inbox, please visit our contact page for more information.
+                    </div>
+                </div>
+            </div>
+            <div class="timeline-icon-circle">
+                <span class="timeline-icon"><img src="use.png"alt="user"></span>
+            </div>
+            <div class="timeline-date right">2021-05-18 Tuesday</div>
+        </div>
+
+    </div>
+
+    <main class="contact-section">
+    <div class="opening-hours">
+      <h2>Opening Hours</h2>
+      
+        <p>Sunday: Closed</p><hr>
+        <p>Monday - Friday: 8:00 AM - 3:30 PM</p><hr>
+        <p>Saturday: 10:30 AM - 5:30 PM</p>
+      
+    </div>
+
+    <div class="clinic-info">
+      <h2>Our Clinic</h2>
+      <p>Email: <a href="mailto:hello@company.co">hello@company.co</a></p>
+      <p>Address: 123<br> Digital Art <br>Street, San Diego,<br> CA 92123</p>
+    </div>
+
+    <div class="socials">
+      <h2>Socials</h2>
+      <a href="#"><i class="fab fa-twitter"></i></a>
+      <a href="#"><i class="fab fa-facebook-f"></i></a>
+      <a href="#"><i class="fab fa-instagram"></i></a><br><br>
+      <p>&copy; Medic Care 2021 | Design: TemplateMo</p>
+    </div>
+     
+  </main>
+
+</body>
+</html>
